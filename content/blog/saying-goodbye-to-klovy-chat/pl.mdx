@@ -1,0 +1,439 @@
+---
+title: "Żegnając Klovy Chat, witając nowy rozdział"
+description: "Podsumowanie dotychczasowej historii Klovy Chat, plan wyłączenia usług oraz kierunki na trzecią wersję komunikatora."
+publishedAt: "2026-12-01"
+author: "Jakub Maksymowicz"
+tags: ["Klovy Chat", "Bezpieczeństwo", "Plan rozwoju"]
+readingTime: "18 min"
+---
+
+Witam wszystkich,
+
+chciałbym poinformować, że komunikator **Klovy Chat** zostanie oficjalnie wyłączony dnia **10 grudnia 2026 roku**.
+
+Decyzja ta nie była łatwa. Projekt powstawał przez długi czas z ogromnym zaangażowaniem i był dla mnie czymś więcej niż tylko aplikacją. Klovy Chat był próbą stworzenia własnego miejsca do komunikacji, alternatywy dla istniejących rozwiązań oraz projektu, który z czasem miał rozwijać się wraz ze swoją społecznością.
+
+Podczas rozwoju projektu pojawiło się jednak wiele problemów, które znacząco wpłynęły na jego dalsze funkcjonowanie.
+
+Jednym z powodów zakończenia obecnego etapu były nieprawdziwe oskarżenia i negatywne informacje dotyczące zarówno samego projektu, jak i jego twórcy. Takiego rodzaju sytuacje utrudniały budowanie zaufania do komunikatora oraz rozwój społeczności wokół niego.
+
+Drugim istotnym wydarzeniem był incydent bezpieczeństwa z dnia **22 sierpnia 2025 roku**, dotyczący pierwszej wersji projektu Klovy Chat.
+
+# Incydent bezpieczeństwa pierwszej wersji Klovy Chat
+
+Pierwsza wersja komunikatora zawierała wiele elementów, które z perspektywy czasu wymagały znacznej poprawy. Najpoważniejszy problem dotyczył wycieku danych z bazy użytkowników.
+
+W bazie znajdowały się między innymi:
+
+- adresy e-mail użytkowników,
+- hasła użytkowników przechowywane w postaci hashy,
+- nazwy użytkowników,
+- informacje o utworzonych serwerach i kanałach, w tym ich nazwy oraz identyfikatory,
+- wiadomości użytkowników.
+
+Hasła były zabezpieczone algorytmem **bcrypt**, który pozostaje powszechnie stosowanym rozwiązaniem. Przy projektowaniu nowych aplikacji coraz częściej korzysta się jednak również z innych mechanizmów, takich jak **Argon2id**, które zostały zaprojektowane z myślą o współczesnych metodach ataków na hasła.
+
+Kolejnym istotnym problemem było to, że wiadomości w pierwszej wersji nie były chronione za pomocą szyfrowania end-to-end (**E2EE — End-To-End Encryption**).
+
+Komunikacja była zabezpieczona standardowymi mechanizmami chroniącymi transmisję danych, takimi jak **TLS 1.3** i certyfikat SSL wykorzystywany wraz z infrastrukturą Cloudflare. Nie było to jednak pełne szyfrowanie komunikacji pomiędzy użytkownikami.
+
+Oznaczało to, że pierwsza wersja Klovy Chat nie zapewniała poziomu prywatności, który obecnie powinien być standardem w nowoczesnych komunikatorach.
+
+# Problemy z prywatnością w pierwszej wersji
+
+Pierwsza wersja zawierała również mechanizm wymagający całkowitej przebudowy. W dniu 22 sierpnia 2025 roku wpisanie określonej frazy mogło spowodować wyświetlenie losowych użytkowników, którym można było wysłać wiadomość.
+
+System znajomości nie wymagał wówczas wcześniejszej akceptacji kontaktu. Takie rozwiązanie mogło budzić uzasadnione obawy dotyczące prywatności i bezpieczeństwa, ponieważ użytkownik powinien mieć kontrolę nad tym, kto może się z nim komunikować.
+
+Doświadczenia związane z tym incydentem stały się jedną z najważniejszych lekcji podczas dalszego rozwoju projektu. Pokazały one, że każda kolejna wersja komunikatora musi być projektowana od podstaw z większym naciskiem na:
+
+- prywatność,
+- bezpieczeństwo,
+- kontrolę użytkownika,
+- skalowalność,
+- właściwą architekturę techniczną.
+
+# Dlaczego zmiana nazwy projektu?
+
+Kolejną istotną decyzją będzie prawdopodobna zmiana nazwy komunikatora.
+
+Nazwa **Klovy Chat** pochodzi bezpośrednio od mojego internetowego pseudonimu „Klovy”. Początkowo było to naturalne rozwiązanie, ponieważ projekt był tworzony przeze mnie samodzielnie.
+
+Z czasem zacząłem jednak dostrzegać, że komunikator powinien być czymś większym niż projektem jednej osoby.
+
+Projekt powstał przede wszystkim dla użytkowników. Chciałbym, aby przyszła wersja nie była kojarzona wyłącznie ze mną jako założycielem, lecz przede wszystkim ze społecznością współtworzącą jej rozwój.
+
+Do tej pory Klovy Chat był tworzony głównie indywidualnie. W przyszłości chcę zmienić ten model i postawić na współpracę z użytkownikami, ekspertami oraz osobami gotowymi pomóc w rozwijaniu projektu.
+
+Nowy komunikator powinien powstać nie tylko jako mój projekt, ale jako projekt tworzony wspólnie.
+
+# Co stanie się po 10 grudnia 2026 roku?
+
+Po wyłączeniu komunikatora strona **klovy.chat** oraz pozostałe elementy projektu pozostaną przez pewien czas dostępne.
+
+Planowane jest utrzymanie domeny prawdopodobnie do **18 lutego 2027 roku**, ponieważ do tego czasu została opłacona.
+
+Jeżeli przed tą datą zostanie wybrana nowa nazwa komunikatora, możliwe będzie przekierowanie użytkowników na nową domenę.
+
+Obecna strona będzie pełnić funkcję archiwum i pamięci po dwóch etapach projektu:
+
+- pierwszej wersji Klovy Chat z dnia 22 sierpnia 2025 roku,
+- drugiej wersji Klovy Chat z dnia 21 lipca 2026 roku, która stanowiła znaczący krok naprzód względem pierwszej wersji.
+
+Sam serwer API zostanie wyłączony.
+
+Oznacza to zakończenie działania funkcji wymagających aktywnego backendu, takich jak:
+
+- logowanie,
+- rejestracja użytkowników,
+- dodawanie znajomych,
+- wysyłanie wiadomości,
+- część funkcji rozmów głosowych,
+- obsługa pozostałych zdarzeń komunikatora.
+
+Głównym powodem tej decyzji są problemy finansowe, które pojawiły się od 1 listopada 2026 roku, a także potrzeba rozpoczęcia prac nad trzecią wersją projektu — znacznie bardziej dopracowaną pod względem technicznym i organizacyjnym.
+
+## Nowy etap projektu — projektowanie od podstaw
+
+Wyłączenie obecnej wersji Klovy Chat nie oznacza zakończenia idei stojącej za tym projektem.
+
+Wręcz przeciwnie: jest to moment, w którym możliwa jest budowa czegoś znacznie lepszego, bardziej przemyślanego i przygotowanego na przyszłe wymagania technologiczne.
+
+Trzecia wersja komunikatora będzie projektowana zdecydowanie inaczej niż poprzednie dwie.
+
+Najważniejsza zmiana dotyczy nie tylko technologii, ale przede wszystkim sposobu tworzenia projektu.
+
+Przed rozpoczęciem prac chcę zmienić własne podejście: lepiej przyjmować krytykę, dokładniej analizować uwagi innych osób i traktować opinie użytkowników nie jako przeszkodę, lecz jako istotny element procesu rozwoju.
+
+Nowy komunikator będzie tworzony razem ze społecznością oraz osobami posiadającymi odpowiednią wiedzę techniczną.
+
+Planowane jest stworzenie zespołu osób, które będą wspólnie pracować nad:
+
+- architekturą systemu,
+- bezpieczeństwem,
+- doświadczeniem użytkownika,
+- wydajnością,
+- rozwojem nowych funkcji.
+
+Celem będzie stworzenie komunikatora, który nie tylko działa, ale został dobrze zaprojektowany także od strony technicznej.
+
+# Nowa architektura komunikatora
+
+Trzecia wersja projektu będzie projektowana z myślą o:
+
+- wysokiej wydajności,
+- obsłudze dużej liczby jednoczesnych użytkowników,
+- stabilności działania,
+- bezpieczeństwie,
+- możliwości dalszego skalowania.
+
+Jednym z największych problemów wcześniejszych wersji było projektowanie systemu bez odpowiednich fundamentów architektonicznych.
+
+W przypadku komunikatora internetowego największym wyzwaniem nie jest jedynie przesłanie pojedynczej wiadomości, lecz obsługa ogromnej liczby jednoczesnych połączeń, synchronizacja danych, obecność użytkowników online, rozmowy głosowe i niezawodne działanie całej infrastruktury.
+
+Nowa wersja zostanie zaprojektowana w sposób zbliżony do dużych, skalowalnych platform komunikacyjnych.
+
+# Planowany stos technologiczny
+
+## Frontend — nowoczesny interfejs użytkownika
+
+Warstwa klienta zostanie zbudowana z wykorzystaniem:
+
+- **TypeScript**,
+- **React**,
+- **Vite**.
+
+Takie rozwiązanie pozwoli stworzyć nowoczesny, szybki i łatwiejszy w utrzymaniu interfejs.
+
+Frontend będzie odpowiedzialny między innymi za:
+
+- obsługę interfejsu użytkownika,
+- komunikację z API,
+- prezentowanie wiadomości,
+- obsługę ustawień,
+- zarządzanie lokalnym stanem aplikacji.
+
+## Główne API — Rust
+
+Główna warstwa serwerowa komunikatora będzie tworzona w języku **Rust**.
+
+Rust został wybrany ze względu na wydajność, bezpieczeństwo zarządzania pamięcią oraz możliwość tworzenia stabilnych usług działających pod dużym obciążeniem.
+
+Główne API będzie odpowiadać między innymi za:
+
+- standardowe żądania HTTP REST,
+- logikę biznesową,
+- uwierzytelnianie użytkowników,
+- operacje na bazach danych,
+- wykonywanie zadań w tle,
+- wewnętrzny routing RPC.
+
+Wykorzystanie Rusta umożliwi stworzenie solidnej podstawy dla systemu, który w przyszłości będzie mógł obsługiwać znacznie większą liczbę użytkowników niż poprzednie wersje projektu.
+
+## Gateway czasu rzeczywistego — Erlang/OTP
+
+Jednym z najważniejszych elementów nowej architektury będzie osobna warstwa odpowiedzialna za komunikację w czasie rzeczywistym.
+
+Ta część systemu zostanie zaprojektowana z wykorzystaniem **Erlang/OTP**.
+
+Będzie to stanowy serwer WebSocket odpowiedzialny między innymi za:
+
+- utrzymywanie otwartych sesji użytkowników,
+- obsługę statusów obecności,
+- natychmiastowe przesyłanie zdarzeń,
+- dostarczanie wiadomości w czasie rzeczywistym,
+- możliwość shardowania serwerów.
+
+Rozdzielenie klasycznego API od warstwy czasu rzeczywistego pozwoli lepiej kontrolować obciążenie i skalować system niezależnie dla różnych elementów komunikatora.
+
+# Mikrousługi i elementy wymagające wysokiej wydajności
+
+Wybrane elementy infrastruktury będą prawdopodobnie również tworzone w języku Rust.
+
+Dotyczy to szczególnie usług wymagających niskich opóźnień oraz dużej liczby operacji CPU i I/O.
+
+Przykładowe mikrousługi:
+
+- generowanie identyfikatorów typu **Snowflake ID**,
+- system podglądu linków (**klovy_unfurl**),
+- proxy dla multimediów (**klovy_media_proxy**),
+- obsługa GIF-ów,
+- inne usługi wymagające wysokiej wydajności.
+
+Cała architektura będzie projektowana tak, aby poszczególne elementy mogły być rozwijane i skalowane niezależnie.
+
+# Skalowanie komunikatora i rozwiązanie obecnych problemów
+
+Jednym z głównych celów trzeciej wersji będzie rozwiązanie problemów związanych z dużą liczbą jednoczesnych połączeń.
+
+Dotyczy to przede wszystkim:
+
+- połączeń WebSocket,
+- działania gatewaya czasu rzeczywistego,
+- rozmów głosowych,
+- przesyłania wiadomości,
+- synchronizacji danych,
+- obsługi dużego ruchu.
+
+Nowa architektura będzie projektowana od początku z myślą o skalowaniu, a nie tylko o działaniu w małej skali.
+
+# Niezależna infrastruktura — odejście od pełnej zależności od zewnętrznych dostawców
+
+Kolejnym istotnym elementem przyszłego projektu będzie bardziej niezależna infrastruktura.
+
+Współczesne usługi internetowe często są silnie zależne od zewnętrznych operatorów infrastruktury, szczególnie w zakresie:
+
+- CDN,
+- ochrony DDoS,
+- serwerów brzegowych,
+- zarządzania ruchem.
+
+W przypadku projektu opartego na prywatności i kontroli nad danymi użytkowników ważne jest posiadanie jak największej kontroli nad własnym środowiskiem.
+
+Dlatego przyszła infrastruktura będzie projektowana z wykorzystaniem własnych rozwiązań tam, gdzie będzie to możliwe.
+
+# Serwery Edge i własna sieć CDN
+
+Jednym z rozważanych kierunków jest wykorzystanie własnych serwerów brzegowych (Edge Servers).
+
+Ich zadaniem byłoby:
+
+- odciążenie głównych serwerów komunikatora,
+- skrócenie opóźnień,
+- kierowanie ruchu do najbliższego punktu infrastruktury.
+
+Użytkownik korzystający z polskiego operatora zostałby na przykład skierowany do najbliższego punktu brzegowego znajdującego się w Polsce.
+
+Pozwoliłoby to uzyskać:
+
+- niższy ping,
+- szybszą komunikację,
+- mniejsze obciążenie głównej infrastruktury.
+
+Planowane jest również stworzenie własnej infrastruktury CDN (Content Delivery Network).
+
+Pozwoliłoby to lepiej reagować na sytuacje związane z:
+
+- zgłoszeniami CSAM,
+- zgłoszeniami DMCA,
+- innymi problemami dotyczącymi treści użytkowników.
+
+W przypadku korzystania z zewnętrznych dostawców istnieje ryzyko nagłego odcięcia usług, zanim właściciel projektu będzie miał możliwość wyjaśnienia sytuacji.
+
+Własna infrastruktura zapewnia większą kontrolę i możliwość samodzielnego reagowania.
+
+# Dlaczego niezależność infrastruktury jest ważna?
+
+W ostatnich latach wiele projektów internetowych pokazało, że pełna zależność od jednego dostawcy może stanowić duże ryzyko.
+
+Przykładem jest projekt **Fluxer**, alternatywa dla Discorda. Po pojawieniu się treści objętych zgłoszeniem naruszenia praw autorskich (DMCA) zewnętrzny dostawca CDN przekazał zespołowi czas na reakcję, ale mimo to szybko zawiesił obsługę ich strefy DNS.
+
+W efekcie użytkownicy zostali natychmiast odcięci od części zasobów. Sytuacja pokazała, że nawet legalnie działający projekt może zostać dotknięty decyzją pojedynczego dostawcy infrastruktury.
+
+Dlatego budowanie własnych rozwiązania infrastrukturalnych jest tak ważne. Pozwala ograniczyć ryzyko nagłego wyłączenia kluczowych elementów systemu.
+
+# Własny ASN, adresacja IP i infrastruktura sieciowa
+
+Dalszym celem projektu jest możliwość stworzenia własnej sieci.
+
+Rozważane są między innymi:
+
+- zakup własnego numeru systemu autonomicznego ASN,
+- posiadanie własnych bloków adresów IPv4 i IPv6,
+- wykorzystanie własnych routerów brzegowych,
+- zarządzanie ruchem sieciowym poprzez protokół BGP.
+
+Docelowo infrastruktura mogłaby być utrzymywana w profesjonalnych centrach danych w modelu kolokacji.
+
+Centrum danych zapewniałoby energię, chłodzenie i fizyczne połączenie sieciowe, natomiast sprzęt pozostałby własnością projektu.
+
+Taki model umożliwiałby wymianę i modernizację komponentów oraz pełną kontrolę nad konfiguracją infrastruktury.
+
+W przypadku braku możliwości osobistego dostępu do centra danych możliwe byłoby skorzystanie z usług lokalnych techników działających w trybie 24/7.
+
+Własny ASN pozwoliłby również samodzielnie rozgłaszać trasy w internecie i ograniczyłby ryzyko, że jeden pośrednik będzie w stanie całkowicie odłączyć projekt od sieci.
+
+# Prywatność i niezależność infrastruktury
+
+Jednym z głównych założeń przyszłej wersji komunikatora będzie większa niezależność od zewnętrznych firm technologicznych.
+
+Nie chodzi wyłącznie o wydajność infrastruktury, lecz również o prywatność, bezpieczeństwo i kontrolę nad własnymi danymi.
+
+Szczególną uwagę należy zwrócić na usługi firm z jurysdykcji poza Unią Europejską, ponieważ mogą one podlegać innym regulacjom prawnym.
+
+Jednym z przykładów jest amerykańska ustawa **US CLOUD Act z 2018 roku**, umożliwiająca organom Stanów Zjednoczonych uzyskanie dostępu do danych będących w posiadaniu lub pod kontrolą dostawców podlegających amerykańskiej jurysdykcji — niezależnie od fizycznej lokalizacji serwerów.
+
+Oznacza to, że lokalizacja serwera nie zawsze jest jedynym czynnikiem decydującym o tym, kto może mieć wpływ na dostęp do danych.
+
+Podobne dyskusje dotyczą także regulacji europejskich, takich jak propozycje związane z tzw. **Chat Control w Unii Europejskiej**, które budzą kontrowersje w kontekście prywatności komunikacji cyfrowej.
+
+Dlatego w przypadku przyszłego komunikatora chcemy dążyć do możliwie największej niezależności technologicznej i ograniczenia zależności od pojedynczych dostawców.
+
+# Przykład Chomikuj.pl i znaczenie kontroli nad infrastrukturą
+
+Dobrym przykładem znaczenia niezależności infrastruktury jest sytuacja związana z serwisem hostingowym **Chomikuj.pl**.
+
+W 2019 roku organizacja RIAA wystąpiła do amerykańskiego sądu o zobowiązanie firmy Cloudflare do przekazania danych pozwalających zidentyfikować osoby odpowiedzialne za działanie serwisu oraz osoby czerpiące z niego korzyści.
+
+Cloudflare pełnił w tym przypadku funkcję dostawcy chroniącego i przyspieszającego ruch sieciowy.
+
+Sytuacja ta pokazuje, że korzystanie z usług zewnętrznych dostawców może oznaczać podporządkowanie się regulacjom obowiązującym w kraju, w którym dana firma jest zarejestrowana.
+
+Nie oznacza to, że korzystanie z takich usług jest zawsze złym rozwiązaniem. Przy projektach opartych na prywatności i kontroli nad infrastrukturą warto jednak rozważyć własne rozwiązania.
+
+# Cel: własna infrastruktura komunikatora
+
+W przyszłej wersji komunikatora, już niekoniecznie pod nazwą Klovy Chat, chcielibyśmy stworzyć infrastrukturę możliwie niezależną od pojedynczych dostawców.
+
+Jednym z rozważanych kierunków jest:
+
+- zakup własnego numeru systemu autonomicznego (**ASN**),
+- posiadanie własnych bloków adresów IPv4 i IPv6,
+- utrzymywanie własnych głównych serwerów komunikatora,
+- budowa własnej sieci pomiędzy lokalizacjami,
+- wykorzystanie własnych urządzeń sieciowych.
+
+Jednym z potencjalnych miejsc utrzymywania głównej infrastruktury mogłyby być centra danych w krajach znanych z silnego podejścia do ochrony prywatności, takich jak Szwajcaria.
+
+Docelowo projekt mógłby korzystać z własnego sprzętu instalowanego w modelu **colocation**, w którym centrum danych zapewnia jedynie zasilanie, chłodzenie i fizyczne połączenie sieciowe, a cały sprzęt pozostaje własnością projektu.
+
+# Pełna kontrola nad siecią i sprzętem
+
+Posiadanie własnego ASN i infrastruktury sieciowej pozwoliłoby uzyskać większą kontrolę nad działaniem całego systemu.
+
+Dzięki temu możliwe byłoby zarządzanie:
+
+- trasowaniem ruchu,
+- peeringiem,
+- wydajnością sieci,
+- kosztami transmisji danych,
+- konfiguracją połączeń pomiędzy lokalizacjami.
+
+Własne switche i routery brzegowe instalowane w centrach danych pozwoliłyby zarządzać ruchem bezpośrednio na własnym sprzęcie.
+
+Dodatkową zaletą byłaby możliwość samodzielnej modernizacji infrastruktury.
+
+W przypadku potrzeby wymiany pamięci RAM, dysków, kart sieciowych lub innych podzespołów serwerowych można byłoby to wykonać bez oczekiwania na decyzję zewnętrznego dostawcy.
+
+Jeżeli właściciel projektu nie miałby możliwości osobistego dojazdu do centrum danych, możliwe byłoby skorzystanie z usług lokalnych techników działających w trybie 24/7.
+
+# Własny ASN i BGP — pełna kontrola nad obecnością w internecie
+
+Jednym z istotnych elementów takiej infrastruktury byłoby wykorzystanie protokołu **BGP (Border Gateway Protocol)**.
+
+Dzięki własnemu ASN komunikator mógłby samodzielnie rozgłaszać własne trasy w internecie.
+
+Pozwoliłoby to ograniczyć zależność od pojedynczych pośredników i zmniejszyć ryzyko sytuacji, w której jedna firma mogłaby całkowicie odłączyć projekt od sieci.
+
+Stworzenie takiej infrastruktury będzie dużym wyzwaniem technicznym i organizacyjnym. Jest to jednak kierunek umożliwiający myślenie o komunikatorze jako o długoterminowej, niezależnej platformie.
+
+# Problemy z obecną infrastrukturą — ataki DDoS i fałszywe zgłoszenia
+
+Obecna wersja komunikatora zmagała się również z wieloma problemami infrastrukturalnymi.
+
+Jednym z największych wyzwań były ataki DDoS.
+
+Nie były to pojedyncze, małe incydenty. Zdarzały się sytuacje, w których przeciążenie infrastruktury powodowało problemy z dostępnością komunikatora, a usługa potrafiła nie działać przez cały dzień.
+
+Aby ograniczyć ten problem, podjęto decyzję o wykorzystaniu dostawcy oferującego ochronę anty-DDoS.
+
+Wybrany został polski dostawca hostingu **MatHost**, ponieważ wcześniejsze rozwiązania nie zapewniały wystarczającej ochrony przed tego typu atakami.
+
+Poprzednim dostawcą był niemiecki hosting **netcup**, z serwerem zlokalizowanym w Norymberdze (NUE). Lokalizacja ta zapewniała dobre połączenia sieciowe z dużymi punktami wymiany ruchu, między innymi DE-CIX we Frankfurcie i N-IX.
+
+Mimo dobrej infrastruktury problemem pozostawała skuteczność ochrony przed atakami DDoS. Nawet Cloudflare i konfiguracja filtrów WAF nie rozwiązały wszystkich problemów.
+
+# Problem z AbuseIPDB i błędną klasyfikacją adresów IP
+
+Po przejściu na nową ochronę pojawił się kolejny problem.
+
+Mechanizmy ochronne dostawcy zaczęły generować fałszywe zgłoszenia do bazy **AbuseIPDB**.
+
+Adresy IP użytkowników były błędnie klasyfikowane jako źródła ataków DDoS, mimo że nie wykonywały żadnych złośliwych działań.
+
+Dotyczyło to również prywatnych adresów IP użytkowników, w tym:
+
+- domowych połączeń internetowych,
+- adresów mobilnych,
+- internetu wykorzystującego karty SIM.
+
+W praktyce oznaczało to pogorszenie reputacji tych adresów IP.
+
+Problem był szczególnie trudny, ponieważ czasami wystarczyło normalnie korzystać z komunikatora przez dłuższy czas, aby pojawiały się kolejne zgłoszenia.
+
+Konieczne było wielokrotne kontaktowanie się z dostawcą hostingu w celu wyjaśniania sytuacji i usuwania błędnych raportów.
+
+Takie doświadczenia pokazały, że przyszły projekt powinien posiadać lepiej zaprojektowaną infrastrukturę i większą kontrolę nad własnymi systemami ochrony.
+
+# Podsumowanie — czego nauczyła nas obecna wersja?
+
+Historia Klovy Chat pokazała, że stworzenie komunikatora internetowego to nie tylko napisanie aplikacji.
+
+To przede wszystkim:
+
+- odpowiednie projektowanie architektury,
+- bezpieczeństwo danych,
+- skalowanie infrastruktury,
+- zarządzanie siecią,
+- reagowanie na zagrożenia,
+- współpraca ze społecznością.
+
+Pierwsze dwie wersje projektu były ważnym doświadczeniem i pozwoliły zrozumieć, które elementy wymagają największej poprawy.
+
+Nowa generacja komunikatora będzie tworzona z większym naciskiem na:
+
+- prywatność,
+- niezależność,
+- bezpieczeństwo,
+- stabilność,
+- współpracę z użytkownikami.
+
+Dziękuję wszystkim osobom, które były częścią tej drogi — użytkownikom, testerom, osobom zgłaszającym problemy oraz wszystkim, którzy poświęcili czas na przekazanie opinii.
+
+Każda uwaga, zarówno pozytywna, jak i krytyczna, była częścią procesu uczenia się i rozwoju projektu.
+
+Wyłączenie obecnej wersji Klovy Chat nie jest końcem tej idei.
+
+To zakończenie jednego etapu i przygotowanie fundamentów pod coś znacznie większego.
+
+Do zobaczenia przy kolejnej wersji komunikatora.

@@ -24,7 +24,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4 animate-slideDown">
+    <nav className="fixed top-[64px] sm:top-[56px] left-0 right-0 z-50 flex justify-center px-4 animate-slideDown">
       <div className="relative w-full max-w-6xl h-16 flex items-center justify-between gap-3 px-4 sm:px-5 rounded-full bg-white/85 dark:bg-[#14131c]/90 backdrop-blur-xl border border-light_border dark:border-white/10 shadow-[0_8px_32px_rgba(11,10,18,0.12)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
         <a href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity shrink-0">
           <Image

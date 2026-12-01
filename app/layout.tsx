@@ -3,6 +3,7 @@ import { Funnel_Display } from "next/font/google";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import CookieConsent from "@/components/Cookie/CookieConsent";
+import AnnouncementBanner from "@/components/Announcement/AnnouncementBanner";
 import "./globals.css";
 
 const funnelDisplay = Funnel_Display({
@@ -60,6 +61,7 @@ export default function RootLayout({
       <body className="antialiased bg-light_bg dark:bg-dark_bg text-light_text dark:text-dark_text">
         <ThemeProvider>
           <LanguageProvider>
+            <AnnouncementBanner />
             {children}
             <CookieConsent />
           </LanguageProvider>
